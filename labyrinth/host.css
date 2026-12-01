@@ -1,0 +1,13 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #cfc6bb; font: 14px/1.4 system-ui, sans-serif; }
+#game { position: relative; width: 100%; height: 100%; }
+#view { position: absolute; left: 0; top: 0; right: 0; bottom: 32px; overflow: hidden; background: #000; }
+#picture { position: absolute; left: 0; top: 0; width: 720px; height: 450px; }
+#canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+#loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: #000; }
+#loading[hidden], #message[hidden], #fullscreen[hidden] { display: none; }
+#bar { width: min(60vw, 320px); height: 8px; border-radius: 4px; background: #2a2530; overflow: hidden; }
+#bar-full { width: 0; height: 100%; background: #c9a24a; }
+#message { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; background: #000; }
+#strip { position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; height: 32px; display: flex; align-items: center; justify-content: flex-end; padding: 0 12px; background: #0d0a10; border-top: 1px solid #2a2530; }
+#fullscreen { padding: 3px 14px; border: 1px solid #5a4f66; border-radius: 6px; background: #17131c; color: #cfc6bb; font: inherit; font-size: 14px; line-height: 1.3; cursor: pointer; }
+#fullscreen:hover { border-color: #c9a24a; color: #fff; }
