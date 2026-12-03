@@ -1,0 +1,705 @@
+{
+ "commits": {
+  "package": "89402ede200050296792d2898d35980655f8e833",
+  "host": "82a2345f422562eb10fc9703dadce5a2650a630e"
+ },
+ "three": "0.186.1",
+ "files": [
+  {
+   "path": "lib/three/LICENSE",
+   "source": "three",
+   "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+   "bytes": 1081
+  },
+  {
+   "path": "lib/three/addons/environments/RoomEnvironment.js",
+   "source": "three",
+   "sha256": "55f466192cc84298755a424c5e040345006b2ee1455589b3b54126c2ea4123f4",
+   "bytes": 4960
+  },
+  {
+   "path": "lib/three/three.core.js",
+   "source": "three",
+   "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6",
+   "bytes": 1458113
+  },
+  {
+   "path": "lib/three/three.module.js",
+   "source": "three",
+   "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea",
+   "bytes": 662772
+  },
+  {
+   "path": "pkg/LICENSE",
+   "source": "package",
+   "sha256": "5d73c196607e9157c106e27cd9f2997f4ebe2bd8a94dc1af7fc000ea7be2cce3",
+   "bytes": 1070
+  },
+  {
+   "path": "pkg/shaders/chladni/composite.frag",
+   "source": "package",
+   "sha256": "02383514017279aad21600f991b010dacf2b74d0450de77c5c4286b8776934c9",
+   "bytes": 4819
+  },
+  {
+   "path": "pkg/shaders/chladni/deposit.frag",
+   "source": "package",
+   "sha256": "8945b8c8b2abeb1f17d0a75856038c7e0c5f54461c2b4d968b0db3afec852798",
+   "bytes": 109
+  },
+  {
+   "path": "pkg/shaders/chladni/deposit.vert",
+   "source": "package",
+   "sha256": "068f67f2f6cea3db4585f82549cb2661229248687e54658347fca13066d0ed95",
+   "bytes": 612
+  },
+  {
+   "path": "pkg/shaders/chladni/fullscreen.vert",
+   "source": "package",
+   "sha256": "7982cd7e34433530546e54355f53fcfd8a9320e94f2bb16706d553d9f07d8a98",
+   "bytes": 236
+  },
+  {
+   "path": "pkg/shaders/chladni/lift.vert",
+   "source": "package",
+   "sha256": "25f9e9aae3bf418a619dd93f11550ae5d04744ea0a959a8bb60d038027e6148a",
+   "bytes": 1787
+  },
+  {
+   "path": "pkg/shaders/chladni/update.frag",
+   "source": "package",
+   "sha256": "389c2583b9c8f136a079ef0a11f487a1f4c31ccf68dcb779213eda5fe9f6744e",
+   "bytes": 183
+  },
+  {
+   "path": "pkg/shaders/chladni/update.vert",
+   "source": "package",
+   "sha256": "83f3b619048320d3d847e58cd218cca1a36941e83dce09cbe631bd8ae11ab67f",
+   "bytes": 3812
+  },
+  {
+   "path": "pkg/shaders/kelir/composite.frag",
+   "source": "package",
+   "sha256": "d88540d20462c72826ef6c63912090f8f2c5a0bad9623abc1442db1f2687824c",
+   "bytes": 1734
+  },
+  {
+   "path": "pkg/shaders/kelir/fullscreen.vert",
+   "source": "package",
+   "sha256": "7982cd7e34433530546e54355f53fcfd8a9320e94f2bb16706d553d9f07d8a98",
+   "bytes": 236
+  },
+  {
+   "path": "pkg/shaders/kelir/mask.frag",
+   "source": "package",
+   "sha256": "af827ca015ebeb1651553c535b0134b50201804aacbff174da7a493a4af2c449",
+   "bytes": 2179
+  },
+  {
+   "path": "pkg/shaders/kelir/mask.vert",
+   "source": "package",
+   "sha256": "4d06802fefaa403afb78ee5bb820e069a0ee11a3e7d475cae1490a326c795491",
+   "bytes": 439
+  },
+  {
+   "path": "pkg/shaders/kelir/sdf.glsl",
+   "source": "package",
+   "sha256": "8bf846614d3cd5d42da7388be37760f055dbc0a335c8212261ef6df24bb471af",
+   "bytes": 4316
+  },
+  {
+   "path": "pkg/shaders/misregister/fullscreen.vert",
+   "source": "package",
+   "sha256": "ec31267459a47bf7144b69d0e88ac799736fe1dc19208cfbee588496d7efb3fe",
+   "bytes": 205
+  },
+  {
+   "path": "pkg/shaders/misregister/halftone.frag",
+   "source": "package",
+   "sha256": "b6b1d4718337684259493213cad5a5a0585610b14ce6d700b8d6bd67dfe99b91",
+   "bytes": 4270
+  },
+  {
+   "path": "pkg/shaders/misregister/plates.frag",
+   "source": "package",
+   "sha256": "cc7a65f46bd4f3dd0dd3effad4bd340661e2aa10f9ec04eb1800ecd704433ad8",
+   "bytes": 4435
+  },
+  {
+   "path": "pkg/shaders/murmuration/bird.frag",
+   "source": "package",
+   "sha256": "84bf9d2537788432a06b6e9764a017bbf9d6c965021cd4ff6801fe818b8a8997",
+   "bytes": 603
+  },
+  {
+   "path": "pkg/shaders/murmuration/bird.vert",
+   "source": "package",
+   "sha256": "3d2d23594e60d64d428a1727f77fe5af6d83cd086f925034215a45954f3334e2",
+   "bytes": 3223
+  },
+  {
+   "path": "pkg/shaders/murmuration/sky.frag",
+   "source": "package",
+   "sha256": "1b3ce001f9db28573dbdd47f90f1513c3a30c5de8e1171ff4879f937eae86506",
+   "bytes": 3219
+  },
+  {
+   "path": "pkg/shaders/murmuration/sky.glsl",
+   "source": "package",
+   "sha256": "07126e875f6107de5d3596d6f928c3d399cfcdd94c68e57fb06d38cf418e2071",
+   "bytes": 436
+  },
+  {
+   "path": "pkg/shaders/murmuration/sky.vert",
+   "source": "package",
+   "sha256": "a66a53cffa5159fc729d721f047ffc908863f8d3e51028ede39f96dcf85c94b2",
+   "bytes": 219
+  },
+  {
+   "path": "pkg/shaders/soapfilm/composite.frag",
+   "source": "package",
+   "sha256": "63722a12bae97be7265ecdf06974f5af889b2a0234060895ad02c20d62bc0bdc",
+   "bytes": 4717
+  },
+  {
+   "path": "pkg/shaders/soapfilm/fullscreen.vert",
+   "source": "package",
+   "sha256": "7982cd7e34433530546e54355f53fcfd8a9320e94f2bb16706d553d9f07d8a98",
+   "bytes": 236
+  },
+  {
+   "path": "pkg/shaders/soapfilm/state.frag",
+   "source": "package",
+   "sha256": "982315251b919bc49567fde287f6eef20131aa162f677e06ae015e036ea401c7",
+   "bytes": 3849
+  },
+  {
+   "path": "pkg/src/chladni.js",
+   "source": "package",
+   "sha256": "5903f2848db19975c9bc95d70ca3da605ca63caac030d34c9d585152307575a0",
+   "bytes": 12285
+  },
+  {
+   "path": "pkg/src/isobar.js",
+   "source": "package",
+   "sha256": "1358139acf3420ba98c72d99b90cd1e8e2d1a845a59d3ec479d003b7b60e4ea8",
+   "bytes": 17284
+  },
+  {
+   "path": "pkg/src/isobar/anchors.js",
+   "source": "package",
+   "sha256": "f3d86a957d9d77280a79675d808486d36353feb1624be1366458c5f25b3fecde",
+   "bytes": 7427
+  },
+  {
+   "path": "pkg/src/isobar/barbs.js",
+   "source": "package",
+   "sha256": "7063a6073478132e3d79ae5c549bf588fce01ed3f9a60e03b61778cfc4a289a7",
+   "bytes": 6189
+  },
+  {
+   "path": "pkg/src/isobar/chart.js",
+   "source": "package",
+   "sha256": "ec39724da101f2721f0681db0152b65feaa570dc458b0d460cff5ad40cfde9ab",
+   "bytes": 2619
+  },
+  {
+   "path": "pkg/src/isobar/coast.js",
+   "source": "package",
+   "sha256": "2fa835574f7105ae04171e88dc35e86545caba61f5a455977a842eaabc2d2193",
+   "bytes": 5169
+  },
+  {
+   "path": "pkg/src/isobar/contour.js",
+   "source": "package",
+   "sha256": "55554e854eee17870440499a1be628fa56f8015fe3c3c0ce4254dd3486b036b6",
+   "bytes": 6223
+  },
+  {
+   "path": "pkg/src/isobar/fronts.js",
+   "source": "package",
+   "sha256": "78015bdf809767022debdc1fec18fb689b5c9f8144a2e63a5b4bf0f3d8e87efd",
+   "bytes": 10446
+  },
+  {
+   "path": "pkg/src/isobar/isobar-params.js",
+   "source": "package",
+   "sha256": "a21e85348d7b9fa081255bc9fc2eb9b288b4e2ab1023851e931216d924f67fbb",
+   "bytes": 2459
+  },
+  {
+   "path": "pkg/src/isobar/pressure.js",
+   "source": "package",
+   "sha256": "1f4cbc1a1bec8fe002b52735d83a77c57da2fddf4fc11175007512afce00adea",
+   "bytes": 16140
+  },
+  {
+   "path": "pkg/src/kelir/kelir.js",
+   "source": "package",
+   "sha256": "3b0b4a874727015ffef47a0b0f9acd873665fb49a80ea10177e88dc86872763d",
+   "bytes": 8429
+  },
+  {
+   "path": "pkg/src/kelir/lib/kelir-params.js",
+   "source": "package",
+   "sha256": "d9cc51e3b527cc8deb872cbf7bc53517c105df3521b45e235776cf1d9f5bdcf7",
+   "bytes": 2729
+  },
+  {
+   "path": "pkg/src/kelir/lib/lamp.js",
+   "source": "package",
+   "sha256": "9e74563fa0ad25111681f0da5b6ca3c12d202f53b8355c13887cb431029934de",
+   "bytes": 2452
+  },
+  {
+   "path": "pkg/src/kelir/lib/place.js",
+   "source": "package",
+   "sha256": "8f3d762ffd62d27dd3ebac66632b2008c4bcb8c9a028c2bf91d1fb61b52bf3ed",
+   "bytes": 1342
+  },
+  {
+   "path": "pkg/src/kelir/lib/puppets.js",
+   "source": "package",
+   "sha256": "4baa562d99473bf54304f954b99d1020134e936f9f219410ed7fa5af5437d90f",
+   "bytes": 20560
+  },
+  {
+   "path": "pkg/src/kelir/lib/rig.js",
+   "source": "package",
+   "sha256": "b66feeeca2a877c08a9f58284fe2429ad5f2e81d3f32a61eca282d2298669cc5",
+   "bytes": 7867
+  },
+  {
+   "path": "pkg/src/kelir/lib/screens.js",
+   "source": "package",
+   "sha256": "911e81f1f6232f69c98d530efb4e49f832c27c8e4082c7f593654a986671a480",
+   "bytes": 1826
+  },
+  {
+   "path": "pkg/src/kelir/lib/stage.js",
+   "source": "package",
+   "sha256": "0a249768deebd73ea5b7544789826a062116e0b571c31588e5f0683a43f197df",
+   "bytes": 10797
+  },
+  {
+   "path": "pkg/src/lib/attractor.js",
+   "source": "package",
+   "sha256": "83a2d319ddf64fb59aee82f1cbd54c19ab68f5c10f8786810b7d40006d448a4f",
+   "bytes": 3663
+  },
+  {
+   "path": "pkg/src/lib/beatclock.js",
+   "source": "package",
+   "sha256": "18d0b0f8bd1137e2838f4e00436070ea1b9c5abc5ce58cc45e7b0409d59e55c4",
+   "bytes": 1379
+  },
+  {
+   "path": "pkg/src/lib/chladni-params.js",
+   "source": "package",
+   "sha256": "32ccfba4276c07d09c9b3113462b007bb0393a45e49b220ab9525973405b2d2a",
+   "bytes": 3655
+  },
+  {
+   "path": "pkg/src/lib/chroma.js",
+   "source": "package",
+   "sha256": "99652cd4fb51739928553312b24f2d094b2e417c23b10b45b3350b747238303a",
+   "bytes": 3802
+  },
+  {
+   "path": "pkg/src/lib/color.js",
+   "source": "package",
+   "sha256": "1866d64fde1d34fc5a0e35db85d6e5d9cd3c55c525fd2d55f74817c1d12a0bb9",
+   "bytes": 1033
+  },
+  {
+   "path": "pkg/src/lib/drive.js",
+   "source": "package",
+   "sha256": "82576ff9d4e0455d341460048dd6ba3238977893f86aa17e994a121a3c46e869",
+   "bytes": 9591
+  },
+  {
+   "path": "pkg/src/lib/envelope.js",
+   "source": "package",
+   "sha256": "0923164ca1bd45b3ba6da0922cb7fc662901606fedb99bdae8d7b8244eaa89ae",
+   "bytes": 728
+  },
+  {
+   "path": "pkg/src/lib/feedback.js",
+   "source": "package",
+   "sha256": "88d8ed58de855ebeb8978691738cff1abd48425a0a1a5aa1e003477a58ec9b1d",
+   "bytes": 1970
+  },
+  {
+   "path": "pkg/src/lib/fixedstep.js",
+   "source": "package",
+   "sha256": "d69d68e8babcb615c788c8cb496acef79868bbb7d53e3140494f8c87449ddde8",
+   "bytes": 1582
+  },
+  {
+   "path": "pkg/src/lib/flash.js",
+   "source": "package",
+   "sha256": "26ec83db834ba297bbe98b398b364d1d8bef1a1347923cb76a907ad9ab78aae6",
+   "bytes": 1784
+  },
+  {
+   "path": "pkg/src/lib/flock.js",
+   "source": "package",
+   "sha256": "18ff975aca0d8c40dd2c7055bcae4021a0bcb931b6603d31f3b73a7b852ea97c",
+   "bytes": 12699
+  },
+  {
+   "path": "pkg/src/lib/gl.js",
+   "source": "package",
+   "sha256": "3d7104664e722f4777c26826bfd2e2fcaec195db826090ee13c4fa7883aa91af",
+   "bytes": 3420
+  },
+  {
+   "path": "pkg/src/lib/grain.js",
+   "source": "package",
+   "sha256": "95b6f5abb84882eb5fd5f2fe80833f1db6dcdb8927a111fb2c74069a9f1200d8",
+   "bytes": 2080
+  },
+  {
+   "path": "pkg/src/lib/grid.js",
+   "source": "package",
+   "sha256": "11cb51bf8519eaef9313a7434d1058871f42232e1dc244f51164acfcbcc998b1",
+   "bytes": 5656
+  },
+  {
+   "path": "pkg/src/lib/harmonic-chroma.js",
+   "source": "package",
+   "sha256": "1a4e78a8252d9284a277726dfa625a95e414f709b5730f663e2769092019613c",
+   "bytes": 3368
+  },
+  {
+   "path": "pkg/src/lib/harmonograph.js",
+   "source": "package",
+   "sha256": "ff29dce241b995df3253a5a7688859c708f0c30f95b7a312630632e74d63e80c",
+   "bytes": 10614
+  },
+  {
+   "path": "pkg/src/lib/hash.js",
+   "source": "package",
+   "sha256": "555ec674e6a43ed7a8602b61dc583d3b02a50d3d37e0470caf4fabc6501f3c92",
+   "bytes": 305
+  },
+  {
+   "path": "pkg/src/lib/hits.js",
+   "source": "package",
+   "sha256": "3d609c8d5574f491569326419bcfc2a919ee4395df3d808f0dabd60b2c867ae8",
+   "bytes": 19872
+  },
+  {
+   "path": "pkg/src/lib/interval.js",
+   "source": "package",
+   "sha256": "a7c0e35475c380e99a806e4eaad18a4565611a5b3e03d190771acb32a68e2e83",
+   "bytes": 1216
+  },
+  {
+   "path": "pkg/src/lib/layout.js",
+   "source": "package",
+   "sha256": "427f1c8e6d39cdc369e711aabf8442726daf9781a3ac72bb90f89456ead98f49",
+   "bytes": 9002
+  },
+  {
+   "path": "pkg/src/lib/meter.js",
+   "source": "package",
+   "sha256": "6eaf61f947e923c22c90aa56b5f47ecc68243f593d32ccacd2c311cd12a37ec1",
+   "bytes": 1536
+  },
+  {
+   "path": "pkg/src/lib/misregister-params.js",
+   "source": "package",
+   "sha256": "4a69f45ef5f2f883861b6742a650fbaa47d375559e8869bae08c0c0eced0e18c",
+   "bytes": 5220
+  },
+  {
+   "path": "pkg/src/lib/modes.js",
+   "source": "package",
+   "sha256": "61e62bafd2c941cde224d6ce2f6c578188c9fd278d9e4e48f073fc9a3ed44a1b",
+   "bytes": 5767
+  },
+  {
+   "path": "pkg/src/lib/murmuration-params.js",
+   "source": "package",
+   "sha256": "0f1e8f4c9b1849406d8b4edbd332fd4e4f5e0850f0aeb30803d30ea93b9f78df",
+   "bytes": 3695
+  },
+  {
+   "path": "pkg/src/lib/pitch.js",
+   "source": "package",
+   "sha256": "4b1c800b6bd945da2f1c570e8462f8ee2cde31270c236e6b9deda27008e740e7",
+   "bytes": 3921
+  },
+  {
+   "path": "pkg/src/lib/plates.js",
+   "source": "package",
+   "sha256": "bc1234b53a553dfcc14a4ec139a9fed52e4bd72fc99eb4f144a0bf7ce458c0da",
+   "bytes": 3654
+  },
+  {
+   "path": "pkg/src/lib/plotter-params.js",
+   "source": "package",
+   "sha256": "da4b691a24a165791b6895cb313ee621eeef08fd5fecd1658690b900283ea6f4",
+   "bytes": 3565
+  },
+  {
+   "path": "pkg/src/lib/poster.js",
+   "source": "package",
+   "sha256": "27adfd1e2070d2340b4af9ed2336d0d693c23db12ff5ddc8a099dc02b4c6c8e8",
+   "bytes": 2495
+  },
+  {
+   "path": "pkg/src/lib/sand.js",
+   "source": "package",
+   "sha256": "4c912906542809cbe66faa44f4254ac488b5ed2487dd1950fd5c5ab7d9f67a03",
+   "bytes": 13201
+  },
+  {
+   "path": "pkg/src/lib/screen.js",
+   "source": "package",
+   "sha256": "f7719dd7afed5041860c04ae7a28f24dbe04dd4d08c8da5eb7a39834aada9ffe",
+   "bytes": 1528
+  },
+  {
+   "path": "pkg/src/lib/sheet.js",
+   "source": "package",
+   "sha256": "4e049bf3d6ae36b070d47554d6ae45290211908de90b0b9511b75741cd6d210e",
+   "bytes": 5055
+  },
+  {
+   "path": "pkg/src/lib/stereo-image.js",
+   "source": "package",
+   "sha256": "610de4214d922b7e550bb63e3ab44a7110478d60617ca43e59a5c22abdee94e2",
+   "bytes": 1304
+  },
+  {
+   "path": "pkg/src/lib/stereo.js",
+   "source": "package",
+   "sha256": "12148e9af2feaf9108fbeecc1e789d48c2a931da9f4f3f751bee0b239d73a303",
+   "bytes": 1810
+  },
+  {
+   "path": "pkg/src/lib/strike.js",
+   "source": "package",
+   "sha256": "2caaf71ea175ec5dffd162e69151b898b79871436b32554408fdadbbd82d3e8b",
+   "bytes": 4402
+  },
+  {
+   "path": "pkg/src/lib/swell.js",
+   "source": "package",
+   "sha256": "cfe2c454e4923f36be5227a5880a2a9ed5d4cda4126e79fd05c92697a5232815",
+   "bytes": 3589
+  },
+  {
+   "path": "pkg/src/lib/wave.js",
+   "source": "package",
+   "sha256": "dc6a97f71a40b091a37ea3abde5c7832bebdad609dd8f4ceec5c62a4d38b279d",
+   "bytes": 2835
+  },
+  {
+   "path": "pkg/src/misregister.js",
+   "source": "package",
+   "sha256": "13137add4ab64461923e52b0c6aa0f41a256b0a0bda00c9043e873c8f48e18ba",
+   "bytes": 10235
+  },
+  {
+   "path": "pkg/src/miura/lib/drive.js",
+   "source": "package",
+   "sha256": "1f6b8934a42500582264dd245965871389519f0ebc12f0c7fd088d2ea66e188b",
+   "bytes": 4687
+  },
+  {
+   "path": "pkg/src/miura/lib/fibres.js",
+   "source": "package",
+   "sha256": "e9d61712cb9c1b0817c8c87532ef64e537c8dbca2e3cf773088cd44a487e957a",
+   "bytes": 1420
+  },
+  {
+   "path": "pkg/src/miura/lib/kelvin.js",
+   "source": "package",
+   "sha256": "07f4c54b4bbe0767255e705738aa0af688bdd34faae0943882021fb7d46b02f9",
+   "bytes": 801
+  },
+  {
+   "path": "pkg/src/miura/lib/miura-params.js",
+   "source": "package",
+   "sha256": "ce9f018795155a50813d1127d8f9069b7191abd56fca468622901c581d9c75bc",
+   "bytes": 2834
+  },
+  {
+   "path": "pkg/src/miura/lib/miura.js",
+   "source": "package",
+   "sha256": "e789f0dcea0715c4c7ce9903b54546325f6beeb1b4873f165d0e656f9b8e73a0",
+   "bytes": 8647
+  },
+  {
+   "path": "pkg/src/miura/lib/waves.js",
+   "source": "package",
+   "sha256": "886db106e375cc75b2b56625bfd73c08ac95ab19899fdf40aba09268a7934218",
+   "bytes": 4540
+  },
+  {
+   "path": "pkg/src/miura/miura.js",
+   "source": "package",
+   "sha256": "27c48aa62d1cfcfc210518802d1600a323da98017e99f732b35d72d5638db9f4",
+   "bytes": 15149
+  },
+  {
+   "path": "pkg/src/murmuration.js",
+   "source": "package",
+   "sha256": "5bddc42e6ac0651be9e2de9321bc1832a0515e5f82698df30a325d3d7c6edb62",
+   "bytes": 10745
+  },
+  {
+   "path": "pkg/src/plotter.js",
+   "source": "package",
+   "sha256": "08805d6c194cdf469128ef3314e8a555c057c583a54ea12b5b032765adb9b5eb",
+   "bytes": 13805
+  },
+  {
+   "path": "pkg/src/soapfilm.js",
+   "source": "package",
+   "sha256": "8ec89790ecbae5ab595af2c80c5601e174951ff544128bc21ea1d3d91ee479bc",
+   "bytes": 8408
+  },
+  {
+   "path": "pkg/src/soapfilm/drive.js",
+   "source": "package",
+   "sha256": "67d2439105ef9a3d02ac6df52f9f03a503734058cd07047926fd4379c834c28b",
+   "bytes": 3672
+  },
+  {
+   "path": "pkg/src/soapfilm/film.js",
+   "source": "package",
+   "sha256": "4de823b23010d80a63f33513a0e9bb8caf7abfa556068ef59f6e6527a639d2d1",
+   "bytes": 3917
+  },
+  {
+   "path": "pkg/src/soapfilm/fixedstep.js",
+   "source": "package",
+   "sha256": "f4166a30ced836bb0541b060490114d502d54805ce0bd1c40652f5dd4d936acf",
+   "bytes": 1335
+  },
+  {
+   "path": "pkg/src/soapfilm/plumes.js",
+   "source": "package",
+   "sha256": "289ab9ba38c9e82261875d8875a85b1b6f4a6d6c7d43100c94a02ccb65652318",
+   "bytes": 5363
+  },
+  {
+   "path": "pkg/src/soapfilm/redip.js",
+   "source": "package",
+   "sha256": "d724dbb676110906c381fbe5f04ca46e9b43bbc2632ceab850cce23f3301a462",
+   "bytes": 3108
+  },
+  {
+   "path": "pkg/src/soapfilm/soapfilm-params.js",
+   "source": "package",
+   "sha256": "a95aedda7deb69d2081cbc6bd76e09590d073d04e5813b2aa0964f18c8940785",
+   "bytes": 2972
+  },
+  {
+   "path": "pkg/src/soapfilm/thinfilm.js",
+   "source": "package",
+   "sha256": "fb581fdabcab532b3b2cf01df176d4f9f5e651c05ebe34fe88a620540517378e",
+   "bytes": 6033
+  },
+  {
+   "path": "pkg/thumbs/chladni.jpg",
+   "source": "package",
+   "sha256": "94be61b7a993b5f047606b5f2c4c170e459a35ecaa0228b824a4fabbec936353",
+   "bytes": 14370
+  },
+  {
+   "path": "pkg/thumbs/isobar.jpg",
+   "source": "package",
+   "sha256": "23ed10e60e05dc0483bd2c05c64748c13cf1ffd7a8d959c6ad3ec10a5c58b447",
+   "bytes": 21514
+  },
+  {
+   "path": "pkg/thumbs/kelir.jpg",
+   "source": "package",
+   "sha256": "edefdd92650ee86bb7ce6679a10677401a04693d8027f309bc1f2405270f86aa",
+   "bytes": 11885
+  },
+  {
+   "path": "pkg/thumbs/misregister.jpg",
+   "source": "package",
+   "sha256": "f2ecad55abbf92f0888484c829f28e4012f050f1b3e7047e6a043f74e828973c",
+   "bytes": 24359
+  },
+  {
+   "path": "pkg/thumbs/miura.jpg",
+   "source": "package",
+   "sha256": "ae2b9b1e9e316a6cd131a9b9138cee2bddfbef5fd47bab396681406762795eea",
+   "bytes": 42959
+  },
+  {
+   "path": "pkg/thumbs/murmuration.jpg",
+   "source": "package",
+   "sha256": "77f7723637a7e69e12fac059283d2c515f22b863370519585d02928f97c35e1b",
+   "bytes": 9311
+  },
+  {
+   "path": "pkg/thumbs/plotter.jpg",
+   "source": "package",
+   "sha256": "6cdae3502e022866935ddd78f83227a531925d87633db66019ed3c551b35c07a",
+   "bytes": 33774
+  },
+  {
+   "path": "pkg/thumbs/soapfilm.jpg",
+   "source": "package",
+   "sha256": "0428c694e4ad97fa0115b189df8c4e6ac80827e76de957e165fd7ec67f76f4d8",
+   "bytes": 19838
+  },
+  {
+   "path": "pkg/tidalviz.json",
+   "source": "package",
+   "sha256": "f8b534bc9f9998dab17964ff44db851401d9cd29bdac350930ab386bc686e232",
+   "bytes": 10185
+  },
+  {
+   "path": "sdk/assets.js",
+   "source": "host",
+   "sha256": "4386bc65dd6d2cc0f172a2da862d61b6739ff3efda05e4c245da3c7fd5b231c1",
+   "bytes": 2037
+  },
+  {
+   "path": "sdk/diagnostics.js",
+   "source": "host",
+   "sha256": "ea498e47e206168285dc133b5b8030bab1411c6cda82e11e93f4a58486827c64",
+   "bytes": 2329
+  },
+  {
+   "path": "sdk/frame.js",
+   "source": "host",
+   "sha256": "481c90db8786eef55091436af4cfb0d2ab8cc42248b2e60f733e183c2d021386",
+   "bytes": 5330
+  },
+  {
+   "path": "sdk/perf.js",
+   "source": "host",
+   "sha256": "856a0cfacc295bd447af626fcd8fb644d1cb47f33f1ff71321707d89f343d70a",
+   "bytes": 2979
+  },
+  {
+   "path": "sdk/quality.js",
+   "source": "host",
+   "sha256": "3d4b6f88d736c60950f620a4e42164eab1a595c4540bce31baf4327c67f7a8a3",
+   "bytes": 2753
+  },
+  {
+   "path": "sdk/renderer.js",
+   "source": "host",
+   "sha256": "1b566723ba0ff53f231c9bcf8c0e639e355a8a9494c4f4c4f0ab8d5070f78f5d",
+   "bytes": 3899
+  },
+  {
+   "path": "sdk/runtime.js",
+   "source": "host",
+   "sha256": "3318f0de69f7551d0d20157b6f525cde3b39efbeff3d9d1d5cc6c48ca991fda3",
+   "bytes": 15842
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #d8d2c8; font: 14px/1.4 system-ui, sans-serif; }
+#app { display: flex; flex-direction: column; width: 100%; height: 100%; }
+#stage { position: relative; flex: 1 1 0; min-height: 0; background: #000; overflow: hidden; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: #000; }
+#loading[hidden], #message[hidden] { display: none; }
+#bar { width: min(60vw, 320px); height: 8px; border-radius: 4px; background: #2a2a2e; overflow: hidden; }
+#bar-full { width: 0; height: 100%; background: #c9a24a; }
+#message { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; background: #000; }
+#controls { padding: 8px 12px; background: #101012; border-top: 1px solid #2a2a2e; }
+#status { margin: 0; }
