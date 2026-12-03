@@ -49,6 +49,10 @@ Limits:
 - Reduced flashing is always on. Reduced motion follows the system setting.
 - The first start renders the 32-second track (about a second) before the first picture.
 
+Stills and clips come from `bash fieldwork-dev/scripts/capture_all.sh stills|clips`, which drives the page
+on its manual clock (1600 x 900 stills, 960 x 540 clips at 30 fps, quality high, device pixel ratio 1,
+canvas only). `fieldwork-dev/scripts/moments.mjs` lists where the demo track makes each visualizer react.
+
 Tests live in `fieldwork-dev/` and run with `node --test fieldwork-dev/test/`. Browser tests drive
 Firefox over WebDriver BiDi and the VM's Chromium over the DevTools protocol (skipped with a reason
 when absent); the host comparison needs the host checkout and is skipped without it.

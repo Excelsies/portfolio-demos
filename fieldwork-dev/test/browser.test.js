@@ -30,7 +30,7 @@ async function chromiumUp() {
   try { return (await fetch("http://127.0.0.1:8193/json/version", { signal: AbortSignal.timeout(2000) })).ok; } catch { return false; }
 }
 const chromiumSkip = skip || ((await chromiumUp()) ? false : "the VM's Chromium is not reachable on 127.0.0.1:8193 (start the VM, Chromium and the tunnel first)");
-for (const id of ["chladni", "murmuration", "plotter"]) {
+for (const id of IDS) {
   test(`${id} runs in the VM's Chromium: ready, no policy violation, nothing leaves the origin, it draws and changes`, { skip: chromiumSkip }, async () => {
     await withBrowserEnv(async ({ base }) => {
       const r = py("test_page.py", ["--browser", "chromium", "--base", base.replace("127.0.0.1", "10.0.2.2"), "--viz", id]);
@@ -53,3 +53,11 @@ for (const [name, script, extra, needsDisplay] of [
     });
   });
 }
+
+test("real Enter and Space activate Play/Pause, Sound and the visualizer buttons in the VM's Chromium", { skip: chromiumSkip }, async () => {
+  await withBrowserEnv(async ({ base }) => {
+    const r = py("test_keys_chromium.py", ["--base", base.replace("127.0.0.1", "10.0.2.2")]);
+    console.log(r.stdout.trim());
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+  });
+});
