@@ -30,7 +30,7 @@ PREFS = {
     "network.proxy.http_port": 9, "network.proxy.ssl": "127.0.0.1", "network.proxy.ssl_port": 9,
     "network.proxy.no_proxies_on": "127.0.0.1,localhost", "network.proxy.allow_hijacking_localhost": False,
     "ui.prefersReducedMotion": 0, "webgl.disabled": False, "webgl.force-enabled": True,
-    "media.autoplay.default": 0, "dom.webdriver.enabled": True,
+    "layout.css.devPixelsPerPx": "1.0", "media.autoplay.default": 0, "dom.webdriver.enabled": True,
 }
 
 

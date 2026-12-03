@@ -42,7 +42,8 @@ export function buildEvents(score = defaultScore) {
     }
     const first = bar - 4;
     const padEnd = Math.min(bar, score.REST_FROM_BAR);
-    for (const midi of [section.root, section.partner]) events.push({ bar: first, step: 0, kind: "pad", midi, level: section.padLevel, endBar: padEnd });
+    // The root is the louder of the two, so the interval Plotter reads runs from the root up to the partner.
+    for (const [midi, share] of [[section.root, 1], [section.partner, 0.55]]) events.push({ bar: first, step: 0, kind: "pad", midi, level: section.padLevel * share, endBar: padEnd });
   }
   return events;
 }
