@@ -8,9 +8,10 @@
 
 import * as defaultScore from "./score.js";
 import { softClip } from "./detmath.js";
-import { bass, crash, hat, kick, lead, midiHz, pad, snare, tom } from "./voices.js";
+import { bass, crash, hat, kick, lead, pad, snare, tom } from "./voices.js";
 
-const KICK_VEL = { s: 0.55, x: 0.85, X: 1.15 };
+const RELEASE = 480;
+const KICK_VEL ={ s: 0.55, x: 0.85, X: 1.15 };
 const SNARE_VEL = { s: 0.5, x: 0.85, X: 1.1 };
 const HAT_VEL = { s: 0.6, x: 0.9, X: 1.2 };
 
@@ -89,8 +90,12 @@ export class TrackRenderer {
   }
 
   // 0.9 * soft clip of the sum, as the host's synthetic source does with tanh.
+  // Notes still sounding when the rest begins are released over RELEASE samples (10 ms) instead of cut.
   #finish() {
-    for (const ch of [this.left, this.right]) for (let i = 0; i < ch.length; i++) ch[i] = 0.9 * softClip(ch[i]);
+    for (const ch of [this.left, this.right]) {
+      for (let i = 0; i < ch.length; i++) ch[i] = 0.9 * softClip(ch[i]);
+      for (let i = 0; i < RELEASE; i++) ch[this.rest - RELEASE + i] *= 1 - (i + 1) / RELEASE;
+    }
   }
 }
 
@@ -100,4 +105,3 @@ export function renderTrack(score = defaultScore) {
   return { left: r.left, right: r.right, sampleRate: r.sr };
 }
 
-export { midiHz };

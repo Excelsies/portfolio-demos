@@ -20,12 +20,12 @@ def run_one(base, viz, display, before, span, pause):
         b.command("browsingContext.setViewport", {"context": b.context, "viewport": {"width": 960, "height": 620}})
         b.goto(f"{base}/fieldwork/index.html?viz={viz}&quality=high&clock=manual")
         b.wait_for("typeof window.demoAdvance === 'function'", timeout=60)
-        for _ in range(200):
+        for _ in range(400):  # demoAdvance only moves the clock while the runtime is asking for frames
             b.js("window.demoAdvance(1)")
             if b.js("window.demoReady === true"):
                 break
             b.pump(0.1)
-        done = 1
+        done = 0
         while done < before:
             n = min(60, before - done)
             b.js(f"window.demoAdvance({n})")
@@ -51,9 +51,9 @@ def main():
     again, _ = run_one(base, viz, display, before, span, False)
     d, d0 = change(played, silent), change(played, again)  # d0: the same run twice, how much runs differ by themselves
     print(json.dumps({"viz": viz, "onsetsInSpan": onsets, "differenceFromSilence": round(d, 3), "differenceBetweenIdenticalRuns": round(d0, 3)}))
-    ok = onsets >= 1 and d > 3 * d0 + 0.05
+    ok = onsets >= 1 and d0 < 0.01 and d > 0.05  # identical runs must be identical
     if not ok:
-        print("FAIL: onsets", onsets, "difference", d, "control", d0)
+        print("FAIL: onsets", onsets, "difference", d, "between identical runs", d0)
     sys.exit(0 if ok else 1)
 
 

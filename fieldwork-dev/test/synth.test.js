@@ -50,3 +50,13 @@ test("the form is four sections of four bars with the rest in the last bar", () 
   const kinds = new Set(buildEvents().filter((e) => e.bar >= 15 && e.kind !== "pad").map((e) => e.kind));
   assert.equal(kinds.size, 0);
 });
+
+test("the rest begins with a short release, not a cut: no step between neighboring samples around 30 s", () => {
+  const rest = 15 * 96000;
+  for (const ch of [track.left, track.right]) {
+    let worst = 0;
+    for (let i = rest - 2000; i < rest + 2; i++) worst = Math.max(worst, Math.abs(ch[i] - ch[i - 1]));
+    assert.ok(worst < 0.02, `largest step ${worst}`);          // a cut from -0.06 to 0 is a step of 0.06
+    assert.ok(Math.abs(ch[rest - 1]) < 1e-3, `last sample before the rest ${ch[rest - 1]}`);
+  }
+});

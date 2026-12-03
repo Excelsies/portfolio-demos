@@ -9,9 +9,12 @@
 //   for (let h = t.next(); h; h = t.next()) analyze(h.silent ? zeros : track.subarray(h.offset, h.offset + hop));
 
 const SHED_KEEP = 4;  // hops kept after a stall: they refill the analyzer's 2048-sample window
+// Every due hop is analyzed (the track is known and a hop costs well under a millisecond) unless the
+// stall lasted this many seconds, which means the page was away rather than slow.
+export const STALL_SECONDS = 2;
 
 export class Transport {
-  constructor({ sampleRate, hop, loopSamples, now, maxBehind = 8 }) {
+  constructor({ sampleRate, hop, loopSamples, now, maxBehind = Math.ceil((STALL_SECONDS * sampleRate) / hop) }) {
     if (loopSamples % hop !== 0) throw new RangeError("the loop must hold a whole number of hops");
     Object.assign(this, { sampleRate, hop, loopSamples, maxBehind });
     this.hopSeconds = hop / sampleRate;
@@ -43,10 +46,21 @@ export class Transport {
     this.frozenAt = undefined;
   }
 
+  // Analysis time and the track position begin here (the first frame of the first visualizer).
+  start() {
+    this.hopsFed = 0;
+    this.trackPos = 0;
+    this.skipped = 0;
+    this.frozenAt = undefined;
+    this.epoch = this.clock();
+  }
+
   // The next due hop as {index, offset, silent}, or null. A stall of more than maxBehind hops
   // is followed as the host does: the older hops are dropped and the newest few analyzed.
   next() {
-    let due = Math.floor((this.time() * this.sampleRate) / this.hop) - this.hopsFed;
+    const now = this.time();
+    if (!Number.isFinite(now)) throw new RangeError(`the clock gave ${now}`);
+    let due = Math.floor((now * this.sampleRate) / this.hop) - this.hopsFed;
     if (due > this.maxBehind) {
       const skip = due - SHED_KEEP;
       this.hopsFed += skip;

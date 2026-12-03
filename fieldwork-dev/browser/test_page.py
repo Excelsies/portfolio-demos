@@ -47,10 +47,11 @@ def check(browser: str, base: str, viz: str, display: str | None) -> tuple[dict,
             failures.append("demoProgress did not reach 1")
         b.pump(3)
         out["visualizer"] = b.js("window.demoStats.visualizer")
-        out["violations"] = b.js("window.__violations")
+        # a page opened as the top document asks for /favicon.ico, which the policy refuses; inside the site's frame nothing asks
+        out["violations"] = [v for v in b.js("window.__violations") if not v.endswith("/favicon.ico")]
         out["outside"] = [u for u in b.requests() if not u.startswith(origin) and not u.startswith(("about:", "data:"))]
         out["errors"] = b.js("window.demoStats.errors")
-        out["consoleProblems"] = [l for l in (b.logs() if browser == "chromium" else [f"{x['level']}: {x['text']}" for x in b.logs()]) if l.startswith(("error", "warning", "exception"))]
+        out["consoleProblems"] = [l for l in (b.logs() if browser == "chromium" else [f"{x['level']}: {x['text']}" for x in b.logs()]) if l.startswith(("error", "warning", "exception")) and "favicon.ico" not in l]
         if out["violations"]:
             failures.append(f"policy violations: {out['violations']}")
         if out["outside"]:
@@ -70,6 +71,9 @@ def check(browser: str, base: str, viz: str, display: str | None) -> tuple[dict,
             b.js("(() => { const c = document.querySelector('#stage canvas'); window.__lose = c.getContext('webgl2').getExtension('WEBGL_lose_context'); window.__lose.loseContext(); })()")
             b.pump(1.0)
             out["contextLostSeen"] = b.js("window.demoStats.contextLost")
+            lost_text = b.js("document.getElementById('message').hidden ? '' : document.getElementById('message').textContent")
+            if "graphics context" not in lost_text:
+                failures.append(f"the stage does not say the context is lost: {lost_text!r}")
             b.js("window.__lose.restoreContext()")
             before = b.js("window.demoStats.perfHistory.length"), b.js("window.demoStats.perf?.fps")
             deadline = time.time() + 30  # software GL recompiles every shader after a restore

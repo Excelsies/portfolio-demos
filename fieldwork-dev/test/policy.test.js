@@ -12,7 +12,6 @@ test("the policy is the pinned one: nothing from another origin, no unsafe sourc
     "default-src": ["'none'"],
     "script-src": ["'self'", directives["script-src"][1]],
     "style-src": ["'self'"],
-    "img-src": ["'self'"],
     "connect-src": ["'self'"],
     "base-uri": ["'none'"],
     "form-action": ["'none'"],

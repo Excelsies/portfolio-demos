@@ -25,6 +25,7 @@ export class Tempo {
     this.lags = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
     this.prior = this.lags.map((l) => Math.exp(-0.5 * Math.log2(((60 * this.fps) / l) / PRIOR_BPM) ** 2));
     this.cum = new Float64Array(h + 1);
+    this.mm = new Float64Array(h);
     this.mmHi = Int32Array.from({ length: h }, (_, i) => Math.min(i + THRESH_FRAMES + 1, h));
     this.mmLo = Int32Array.from({ length: h }, (_, i) => Math.max(i - THRESH_FRAMES, 0));
     this.periodS = 0;
@@ -90,7 +91,7 @@ export class Tempo {
     for (let i = 0; i < p; i++) lin[h - p + i] = this.env[i];
     for (let i = h; i < 2 * h; i++) lin[i] = 0;
     for (let i = 0; i < h; i++) this.cum[i + 1] = this.cum[i] + lin[i];
-    const mm = new Float64Array(h);
+    const mm = this.mm;
     for (let i = 0; i < h; i++) mm[i] = (this.cum[this.mmHi[i]] - this.cum[this.mmLo[i]]) / (this.mmHi[i] - this.mmLo[i]);
     let sum = 0;
     for (let i = 0; i < h; i++) { lin[i] = Math.max(lin[i] - mm[i], 0); sum += lin[i]; }

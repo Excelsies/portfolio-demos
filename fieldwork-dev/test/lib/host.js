@@ -20,13 +20,14 @@ export function hostMissing() {
 }
 
 const f32 = (file) => { const b = readFileSync(file); return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
+const f64 = (file) => { const b = readFileSync(file); return new Float64Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
 const u8 = (file) => new Uint8Array(readFileSync(file));
 
 function readDir(dir) {
   const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
   return {
     meta, hops: meta.hops, scalars: f32(join(dir, "scalars.f32")), bands: f32(join(dir, "bands.f32")),
-    flags: u8(join(dir, "flags.u8")), digest: f32(join(dir, "digest.f32")), spectrum: f32(join(dir, "spectrum.f32")),
+    flags: u8(join(dir, "flags.u8")), digest: f64(join(dir, "digest.f64")), spectrum: f32(join(dir, "spectrum.f32")),
   };
 }
 

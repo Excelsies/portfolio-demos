@@ -13,8 +13,9 @@ const defaults = {
 
 // entry: the manifest entry; base: absolute URL of the package folder (ends in "/");
 // params: starting parameter values; onMessage: the runtime's messages (ready, error, perf, log, ...);
-// beforeFrame: called once before each runtime tick (the page feeds analysis frames there).
-export async function openVisualizer({ entry, base, container, params = {}, onMessage, beforeFrame, env = {}, quality = "auto" }) {
+// beforeFrame: called once before each runtime tick (the page feeds analysis frames there);
+// onContext: called with "lost" and "restored" for a WebGL context.
+export async function openVisualizer({ entry, base, container, params = {}, onMessage, beforeFrame, onContext, env = {}, quality = "auto" }) {
   const { raf, caf, now } = { ...defaults, ...env };
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
@@ -39,8 +40,8 @@ export async function openVisualizer({ entry, base, container, params = {}, onMe
     reduceMotion: () => motion.matches,
   });
 
-  const onLost = (e) => { e.preventDefault(); rt.contextLost(); };
-  const onRestored = () => void rt.contextRestored();
+  const onLost = (e) => { e.preventDefault(); rt.contextLost(); onContext?.("lost"); };
+  const onRestored = () => { void rt.contextRestored(); onContext?.("restored"); };
   canvas.addEventListener("webglcontextlost", onLost);
   canvas.addEventListener("webglcontextrestored", onRestored);
   const observer = new ResizeObserver((entries) => {
@@ -48,12 +49,14 @@ export async function openVisualizer({ entry, base, container, params = {}, onMe
     rt.setCssSize(r.width, r.height);
   });
   observer.observe(canvas);
-  let watching = true;
-  const watchDpr = () => matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`).addEventListener("change", () => {
-    if (!watching) return;
-    rt.dprChanged();
-    watchDpr();
-  }, { once: true });
+  // A change of device pixel ratio (the window moved to another monitor) re-sizes the drawing buffer.
+  let dprQuery = null;
+  const onDpr = () => { rt.dprChanged(); watchDpr(); };
+  function watchDpr() {
+    dprQuery?.removeEventListener("change", onDpr);
+    dprQuery = matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    dprQuery.addEventListener("change", onDpr, { once: true });
+  }
   watchDpr();
 
   await rt.start();
@@ -61,9 +64,9 @@ export async function openVisualizer({ entry, base, container, params = {}, onMe
     rt,
     canvas,
     // Stop and remove it, and release its WebGL context at once so switching never runs into the
-    // browser's limit on live contexts.
+    // browser's limit on live contexts. Nothing of it stays registered.
     close() {
-      watching = false;
+      dprQuery.removeEventListener("change", onDpr);
       observer.disconnect();
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);

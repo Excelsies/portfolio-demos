@@ -14,7 +14,8 @@ Output files in OUT_DIR (all little endian):
   scalars.f32   hops x 16     the frame's scalar block
   bands.f32     hops x 64     the frame's bands
   flags.u8      hops x 2      onset, silent
-  digest.f32    hops x 2      sum of bands, sum of spectrum
+  digest.f64    hops x 10     sum of bands, sum of spectrum, then for the waveform, left and right planes the
+                              sum of squares and the position-weighted sum, then host time and frame index
   spectrum.f32  every 75th hop x 1024 (hop 0, 75, 150, ...)
   meta.json     host commit, hop count, sample rate
 golden mode also writes pcm.f32 (the host's SyntheticSource("demo"), stereo, 8 s with the
@@ -22,6 +23,7 @@ second from 4 s to 5 s zeroed) and the stored golden arrays as golden_*.f32 / go
 """
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -31,6 +33,11 @@ HOP, SR, EVERY = 512, 48000.0, 75
 
 
 def host_dir() -> Path:
+    env = os.environ.get("FIELDWORK_HOST")
+    if env:
+        if not (Path(env) / ".git").exists():
+            raise SystemExit(f"host checkout not found at FIELDWORK_HOST={env}")
+        return Path(env)
     here = Path(sys.argv[0]).resolve()
     for parent in here.parents:
         if (parent / "cosmic-peanut" / ".git").exists():
@@ -43,6 +50,15 @@ def extract_host(host: Path, into: Path) -> str:
     archive = subprocess.run(["git", "-C", str(host), "archive", "HEAD", "src/tidalviz"], capture_output=True, check=True).stdout
     subprocess.run(["tar", "-x", "-C", str(into)], input=archive, check=True)
     return commit
+
+
+def digest(f, np):
+    row = [f.bands.sum(dtype=np.float64), f.spectrum.sum(dtype=np.float64)]
+    w = (np.arange(1, 2049, dtype=np.float64)) / 2048.0
+    for plane in (f.waveform, f.left, f.right):
+        x = plane.astype(np.float64)
+        row += [float((x * x).sum()), float((x * w).sum())]
+    return np.array(row + [f.host_time, float(f.index)], dtype=np.float64)
 
 
 def analyze(planar, np, Analyzer, RingBuffer, silence=None):
@@ -58,7 +74,7 @@ def analyze(planar, np, Analyzer, RingBuffer, silence=None):
         out["scalars"].append(f.scalars.copy())
         out["bands"].append(f.bands.copy())
         out["flags"].append(np.array([f.onset, f.silent], dtype=np.uint8))
-        out["digest"].append(np.array([f.bands.sum(dtype=np.float64), f.spectrum.sum(dtype=np.float64)], dtype=np.float32))
+        out["digest"].append(digest(f, np))
         if i % EVERY == 0:
             out["spectrum"].append(f.spectrum.copy())
     return n_hops, {k: np.array(v) for k, v in out.items()}
@@ -66,7 +82,7 @@ def analyze(planar, np, Analyzer, RingBuffer, silence=None):
 
 def write(out_dir: Path, arrays, np):
     out_dir.mkdir(parents=True, exist_ok=True)
-    suffix = {"scalars": "f32", "bands": "f32", "flags": "u8", "digest": "f32", "spectrum": "f32"}
+    suffix = {"scalars": "f32", "bands": "f32", "flags": "u8", "digest": "f64", "spectrum": "f32"}
     for key, arr in arrays.items():
         arr.tofile(out_dir / f"{key}.{suffix[key]}")
 

@@ -25,7 +25,7 @@ clip() {  # viz start_seconds duration
 
 case "$1" in
   stills)
-    still chladni 24.07          # 70 ms after the accent kick of bar 13, on a high lead note
+    still chladni 18.4           # the breakdown: no hits for a while, the sand has settled into the figure of the held note
     still murmuration 24.81      # 0.3 s after a falcon strike in the loud section
     still plotter 43.5 --param grid=3x2   # five finished figures, the sixth being drawn
     still misregister 12.07      # 70 ms after a kick of the groove, under a held chord
@@ -40,5 +40,15 @@ case "$1" in
     clip miura 20 14
     clip kelir 28 14
     ;;
-  *) echo "usage: $0 stills|clips"; exit 1 ;;
+  publish)  # the stills as JPEG (quality 90) and the clips as H.264 CRF 28 beside the lossless sources
+    for f in "$MEDIA"/_source/*-still.png; do
+      python -c "from PIL import Image; import sys; Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2], quality=90, optimize=True)" "$f" "$MEDIA/$(basename "$f" -still.png).jpg"
+    done
+    for f in "$MEDIA"/_source/*-clip.mkv; do
+      v=$(basename "$f" -clip.mkv)
+      ffmpeg -y -loglevel error -i "$f" -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p -an -movflags +faststart "$MEDIA/$v.mp4"
+      echo "$v $(stat -c %s "$MEDIA/$v.mp4") bytes"
+    done
+    ;;
+  *) echo "usage: $0 stills|clips|publish"; exit 1 ;;
 esac

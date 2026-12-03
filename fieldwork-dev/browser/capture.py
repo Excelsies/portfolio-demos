@@ -31,7 +31,8 @@ def advance_to(b, frame, at):
 
 def shot(b, path):
     b.js("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
-    r = b.command("browsingContext.captureScreenshot", {"context": b.context, "origin": "viewport", "clip": {"type": "box", **b.js(RECT)}})
+    box = b.js(RECT)  # the canvas is W x H; the strip above it may have a fractional height, so the box is rounded to whole pixels
+    r = b.command("browsingContext.captureScreenshot", {"context": b.context, "origin": "viewport", "clip": {"type": "box", "x": round(box["x"]), "y": round(box["y"]), "width": W, "height": H}})
     Path(path).write_bytes(base64.b64decode(r["data"]))
 
 
@@ -54,7 +55,7 @@ with Firefox(display=opt("--display", ":191")) as b:
     if size[:4] != [W, H, W, H] or size[4] != 1:
         sys.exit(f"canvas is {size}, wanted {W}x{H} at ratio 1")
     renderer = b.js("(() => { const g = document.createElement('canvas').getContext('webgl2'); const e = g && g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'n/a'; })()")
-    at = 3
+    at = 2  # frames run since the first one: the track's clock started with that first frame
     if mode == "still":
         advance_to(b, round(float(a[2]) * 60), at)
         shot(b, a[3])

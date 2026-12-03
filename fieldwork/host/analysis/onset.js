@@ -45,7 +45,6 @@ export class Onset {
     }
     ctx.odf = odf;
     ctx.onset = out.onset = onset;
-    if (this.lastTime !== null) ctx.onsetTime = this.lastTime;
     out.scalars[SCALAR_INDEX.onsetStrength] = Math.min(odf / this.peak, 1);
     const age = this.lastTime === null ? MAX_AGE_S : ctx.hostTime - this.lastTime;
     out.scalars[SCALAR_INDEX.onsetAge] = Math.min(age, MAX_AGE_S);

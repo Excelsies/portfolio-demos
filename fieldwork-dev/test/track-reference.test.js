@@ -1,18 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { analyzePcm, compareRuns, summarize } from "./lib/run.js";
+import { analyzePcm, compareRuns, passes, summarize } from "./lib/run.js";
 import { BAND_EVERY, loadFixture } from "./lib/fixture.js";
 import { renderTrack } from "../../fieldwork/host/track/synth.js";
 import { N_BANDS } from "../../fieldwork/host/analysis/util.js";
 
-// The fixture holds the host analyzer's output for the demo track: every hop's 16 scalars,
-// both flags and two digests; the 64 bands of every 4th hop; the spectrum of every 75th.
-// Sampling cannot see a band or a spectrum bin that is wrong only on a hop in between; the
-// per-hop digests (the sum of bands and the sum of the spectrum) do see those, at a coarser grain.
+// The fixture holds the host analyzer's output for the demo track played twice in a row: for every
+// hop the 16 scalars, both flags, host time, frame index and digests of the bands, the spectrum and
+// the waveform, left and right planes (energy and a position-weighted sum); the 64 bands of every
+// 4th hop; the spectrum of every 75th. A band or spectrum bin wrong only on a hop in between is seen
+// only through its digest, at a coarser grain.
 test("the port matches the host's analysis of the demo track hop by hop at the host's tolerance", () => {
   const ref = loadFixture(), t = renderTrack();
-  assert.equal(ref.hops, 3000);
-  const run = analyzePcm(t.left, t.right);
+  assert.equal(ref.hops, 6000);  // two passes of the loop
+  const pcm = passes(t, 2), run = analyzePcm(pcm.left, pcm.right);
   const bands = new Float32Array(ref.bands.length), got = new Float32Array(ref.bands.length);
   for (let k = 0; k < bands.length / N_BANDS; k++) {
     got.set(run.bands.subarray(k * BAND_EVERY * N_BANDS, (k * BAND_EVERY + 1) * N_BANDS), k * N_BANDS);

@@ -1,5 +1,5 @@
 // Writes fieldwork-dev/fixtures/track-reference.json.gz and track-sha256.json.
-// The demo track is rendered here, the host application's own analyzer runs over it (its
+// The demo track, played twice in a row, is rendered here, the host application's own analyzer runs over it (its
 // committed HEAD, via host_reference.py and the host's existing Python), and a compact reference
 // is kept. Needs the host checkout; the tests do not.
 //   node fieldwork-dev/scripts/make-reference.mjs
@@ -8,12 +8,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { renderTrack } from "../../fieldwork/host/track/synth.js";
 import { hostAnalyze, hostMissing } from "../test/lib/host.js";
+import { passes } from "../test/lib/run.js";
 import { BAND_EVERY } from "../test/lib/fixture.js";
 import { N_BANDS } from "../../fieldwork/host/analysis/util.js";
 
 const missing = hostMissing();
 if (missing) { console.error(missing); process.exit(1); }
-const t = renderTrack(), host = hostAnalyze(t.left, t.right);
+const t = renderTrack(), pcm = passes(t, 2), host = hostAnalyze(pcm.left, pcm.right);
 const b64 = (a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString("base64");
 const sha = (a) => createHash("sha256").update(Buffer.from(a.buffer, a.byteOffset, a.byteLength)).digest("hex");
 

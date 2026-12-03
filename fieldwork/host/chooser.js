@@ -1,7 +1,7 @@
 // The page's controls, built from the package manifest: Sound, Play/Pause, one button per
 // visualizer and up to three parameters of the current one. Native elements only, no key handler.
 
-import { EXPOSED, HIDDEN_OPTIONS, HEAVY_NOTE, needsWebGL2 } from "./exposed.js";
+import { EXPOSED, HIDDEN_OPTIONS, needsWebGL2 } from "./exposed.js";
 
 const el = (tag, attrs = {}, text) => {
   const e = document.createElement(tag);
@@ -20,39 +20,40 @@ export function createChooser({ manifest, webgl2, root, onSelect, onParam, onPla
     const unavailable = needsWebGL2(entry) && !webgl2;
     const b = el("button", { type: "button", "aria-pressed": "false", "data-id": entry.id }, entry.name);
     if (unavailable) {
-      b.disabled = true;
-      b.setAttribute("aria-label", `${entry.name}, not available: it needs WebGL2, which this browser does not have`);
+      // Focusable, so the reason is reachable from the button itself.
+      b.setAttribute("aria-disabled", "true");
+      b.setAttribute("aria-describedby", `why-${entry.id}`);
+      group.appendChild(el("span", { id: `why-${entry.id}`, hidden: "hidden" }, "Not available: it needs WebGL2, which this browser does not have."));
     }
-    b.addEventListener("click", () => onSelect(entry.id));
+    b.addEventListener("click", () => { if (!unavailable) onSelect(entry.id); });
     group.appendChild(b);
     buttons.set(entry.id, b);
   }
 
   function control(spec, value) {
-    const id = `param-${spec.id}`, wrap = el("div", { class: "param" });
+    const id = `param-${spec.id}`, wrap = el(spec.type === "boolean" ? "label" : "div", { class: spec.type === "boolean" ? "param check" : "param" });
+    if (spec.type === "boolean") {
+      const input = el("input", { id, type: "checkbox" });
+      input.checked = Boolean(value);
+      input.addEventListener("change", () => onParam(spec.id, input.checked));
+      wrap.append(input, el("span", {}, spec.label));
+      return wrap;
+    }
     const label = el("label", { for: id }, spec.label);
-    let input;
-    if (spec.type === "select") {
-      input = el("select", { id });
-      for (const o of spec.options.filter((o) => !HIDDEN_OPTIONS.includes(o))) {
-        const opt = el("option", { value: o }, o);
-        if (o === value) opt.selected = true;
-        input.appendChild(opt);
-      }
-      input.addEventListener("change", () => onParam(spec.id, input.value));
-    } else if (spec.type === "number") {
-      input = el("input", { id, type: "range", min: spec.min, max: spec.max, step: spec.step, value });
+    if (spec.type === "number") {
+      const input = el("input", { id, type: "range", min: spec.min, max: spec.max, step: spec.step, value });
       const out = el("output", { for: id }, String(value));
       input.addEventListener("input", () => { out.textContent = input.value; onParam(spec.id, Number(input.value)); });
       wrap.append(label, input, out);
       return wrap;
-    } else if (spec.type === "boolean") {
-      input = el("input", { id, type: "checkbox" });
-      input.checked = Boolean(value);
-      input.addEventListener("change", () => onParam(spec.id, input.checked));
-      wrap.append(input, label);
-      return wrap;
     }
+    const input = el("select", { id });
+    for (const o of spec.options.filter((o) => !HIDDEN_OPTIONS.includes(o))) {
+      const opt = el("option", { value: o }, o);
+      if (o === value) opt.selected = true;
+      input.appendChild(opt);
+    }
+    input.addEventListener("change", () => onParam(spec.id, input.value));
     wrap.append(label, input);
     return wrap;
   }
@@ -66,7 +67,5 @@ export function createChooser({ manifest, webgl2, root, onSelect, onParam, onPla
     setPlaying(playing) { play.textContent = playing ? "Pause" : "Play"; },
     setSound(on) { sound.textContent = on ? "Sound off" : "Sound on"; },
     setStatus(text) { status.textContent = text; },
-    note: (id) => HEAVY_NOTE[id] ?? "",
-    focusCurrent() { group.querySelector('[aria-pressed="true"]')?.focus(); },
   };
 }

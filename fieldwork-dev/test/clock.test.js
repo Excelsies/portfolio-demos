@@ -89,3 +89,30 @@ test("freezing stops analysis time (a hidden tab) and thawing continues from the
   assert.equal(h.length, 1);
   assert.equal(h[0].offset, pos);
 });
+
+test("start() puts analysis time and the track position at zero when called: a late first frame still begins at bar 1", () => {
+  const { tr, clock } = make({ maxBehind: 8 });
+  clock.set(1.5);                                    // the page took 1.5 s to get its first visualizer going
+  tr.start();
+  assert.equal(drain(tr).length, 0);
+  clock.set(0.0107 + 1.5);
+  const h = drain(tr);
+  assert.equal(h.length, 1);
+  assert.equal(h[0].offset, 0);
+  assert.equal(h[0].index, 0);
+});
+
+test("a time that is not a number is an error, not an endless loop", () => {
+  const { tr, clock } = make();
+  clock.set(NaN);
+  assert.throws(() => tr.next(), RangeError);
+});
+
+test("a stall under two seconds is followed hop by hop: 100 ms frames lose no hop", () => {
+  const { tr, clock } = make({ maxBehind: undefined });
+  const seen = [];
+  for (let k = 1; k <= 100; k++) { clock.set(k * 0.1); for (let h = tr.next(); h; h = tr.next()) seen.push(h.index); }
+  assert.deepEqual(seen, Array.from({ length: seen.length }, (_, i) => i), "every hop, in order, none skipped");
+  assert.equal(seen.length, Math.floor(10 * 93.75));
+  assert.equal(tr.skipped, 0);
+});

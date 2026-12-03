@@ -30,8 +30,9 @@ What runs, and where it comes from:
 
 The page tells the frame it is in how loading is going through `window.demoProgress` (0 to 1),
 `window.demoReady` and `window.demoFailed`, as the Unity host pages do. Its content-security policy
-is a `<meta>` tag: same-origin scripts, styles, images and fetches only, plus one hash that admits the
-inline import map the visualizers' `import "three"` needs.
+is a `<meta>` tag: same-origin scripts, styles and fetches only, no images, plus one hash that admits the
+inline import map the visualizers' `import "three"` needs. The page carries no icon link, because it is shown
+in a frame; opened as a top-level page it asks for `/favicon.ico` and the policy refuses it.
 
 Test and capture hooks (not part of the page's controls): `?viz=<id>` opens that visualizer first,
 `?quality=high|balanced|battery|auto` pins the runtime's quality, `?clock=manual` stops all clocks until
@@ -44,7 +45,12 @@ Limits:
 - Cost per frame at a 960 x 445 canvas, quality `high`, in Chromium 156 with software WebGL (the worst
   case a visitor can have), measured with other load on the machine, so upper bounds: Plotter 0.2 ms,
   Isobar 0.5, Soapfilm 24, Misregister 35, Miura 37, Murmuration 39, Chladni 51, Kelir 75.
-  Chladni and Kelir carry a "needs a graphics card" line (`host/exposed.js`).
+  The page shows "Running slowly on this device." under the chooser while the runtime's own reports
+  stay under 30 frames a second for two reports in a row, and removes it when they recover (thresholds in
+  `host/exposed.js`).
+- The analysis keeps up with the track: every due 512-sample hop is analyzed (about 0.06 ms each in
+  Node), up to a stall of 2 seconds. A longer stall means the page was away, and only the newest 4 hops
+  are analyzed after it (`STALL_SECONDS` in `host/clock.js`).
 - An error thrown inside a visualizer module is reported with that module's own file and line.
 - Reduced flashing is always on. Reduced motion follows the system setting.
 - The first start renders the 32-second track (about a second) before the first picture.
@@ -52,6 +58,9 @@ Limits:
 Stills and clips come from `bash fieldwork-dev/scripts/capture_all.sh stills|clips`, which drives the page
 on its manual clock (1600 x 900 stills, 960 x 540 clips at 30 fps, quality high, device pixel ratio 1,
 canvas only). `fieldwork-dev/scripts/moments.mjs` lists where the demo track makes each visualizer react.
+
+This work uses ports 8191-8199 and displays :191-:199 only: the capture scripts take 8191 and :191, the test
+suite 8194 and :194 (a port or display already in use is an error).
 
 Tests live in `fieldwork-dev/` and run with `node --test fieldwork-dev/test/`. Browser tests drive
 Firefox over WebDriver BiDi and the VM's Chromium over the DevTools protocol (skipped with a reason

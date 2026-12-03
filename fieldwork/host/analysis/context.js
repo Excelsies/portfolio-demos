@@ -48,7 +48,6 @@ export class AnalysisContext {
     this.hopMs = 0;
     this.odf = 0;
     this.onset = false;
-    this.onsetTime = 0;
     this.index = 0;
     this.hostTime = 0;
   }

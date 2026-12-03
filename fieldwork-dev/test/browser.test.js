@@ -44,6 +44,7 @@ for (const [name, script, extra, needsDisplay] of [
   ["the controls: tab order, targets and layout at 390 px, both color schemes", "test_ui.py", [], true],
   ["sound: no audio context before the button; it starts on a hop boundary; Pause and Sound off stop it", "test_sound.py", [], true],
   ["without WebGL2 the page opens Plotter and marks the six that need it", "test_nogl.py", [], false],
+  ["start-up, failure, switching and leaving: bar 1 first, plain failure words, nothing left registered, text fits, short frames scroll", "test_lifecycle.py", [], false],
 ]) {
   test(name, { skip }, async () => {
     await withBrowserEnv(async ({ base, display }) => {

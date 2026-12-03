@@ -70,7 +70,7 @@ test("Soapfilm: plumes rise left of 0.4 and right of 0.6, and the film is re-dip
   assert.ok(left >= 2 && right >= 2 && dips >= 1);
 });
 
-test("Miura: strong onsets arrive on both sides of the centre", async () => {
+test("Miura: strong onsets arrive on both sides of the center", async () => {
   const stereo = createStereo(); let l = 0, r = 0;
   await run((audio) => {
     stereoFrame(audio.left, audio.right, stereo);
@@ -99,4 +99,21 @@ test("Kelir: each puppet lunges, both together at least once, and they withdraw 
   });
   console.log("lunges left/right:", n.join("/"), "both together:", both, "withdrew:", withdrew);
   assert.ok(n[0] >= 2 && n[1] >= 2 && both >= 1 && withdrew);
+});
+
+test("a frame every 100 ms (Kelir in software rendering) is delivered every onset, and Kelir still lunges", async () => {
+  // Expected: the 100 ms windows that hold an onset hop, counted straight from the analyzer, one hop at a time.
+  const { Analyzer, HOP } = await import("../../fieldwork/host/analysis/analyzer.js");
+  const an = new Analyzer(48000), onsetHops = [];
+  for (let i = 0; i < 64 * 93; i++) if (an.process(track.left.subarray((i * HOP) % track.left.length, ((i * HOP) % track.left.length) + HOP), track.right.subarray((i * HOP) % track.left.length, ((i * HOP) % track.left.length) + HOP)).onset) onsetHops.push(i);
+  const windows = new Set(onsetHops.map((i) => Math.floor(((i + 1) * HOP) / 48000 / 0.1 - 1e-9)));
+  const stage = createStage(), p = kelirResolve({}, false, {}); let flagged = 0; const lunged = [0, 0], dip = [false, false];
+  await simulate({ track, seconds: 64, fps: 10, onFrame: (audio, time) => {
+    if (audio.onset) flagged++;
+    stage.step(audio, time.now, time.dt, p);
+    stage.sil.slice(0, 2).forEach((s, i) => { const d = s.d < PUPPET_REST - 0.1; if (d && !dip[i]) lunged[i]++; dip[i] = d; });
+  } });
+  console.log(`onset windows ${windows.size}, frames flagged ${flagged}, lunges ${lunged.join("/")}`);
+  assert.ok(Math.abs(flagged - windows.size) <= 2, `flagged ${flagged} of ${windows.size}`);
+  assert.ok(lunged[0] + lunged[1] >= 2, "Kelir still lunges at 10 frames a second");
 });
